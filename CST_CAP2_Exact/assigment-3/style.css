@@ -1,0 +1,64 @@
+ 
+        /* 1. Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: lightblue;
+            padding: 20px;
+        }
+
+        /* 2. Navigation Section */
+        nav {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background-color: lightgray;
+            padding: 15px;
+        }
+
+        /* 3. Category Section */
+        .categories {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .category {
+            flex: 1;
+            background-color: lightyellow;
+            padding: 20px;
+        }
+
+        /* 4. Product Section */
+        .products {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .product {
+            flex: 1;
+            border: 1px solid black;
+            padding: 15px;
+        }
+
+        .product img {
+            width: 150px;
+            height: 120px;
+        }
+
+        /* 6. Footer Section */
+        footer {
+            background-color: lightblue;
+            text-align: center;
+            padding: 20px;
+        }

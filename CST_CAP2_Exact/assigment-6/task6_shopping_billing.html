@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Store Billing System</title>
+</head>
+<body>
+    <h1>Shopping Store Billing System</h1>
+
+    <script>
+        // JavaScript data types
+        let customerName = "";             // String
+        let purchaseAmount = 0;            // Number
+        let premiumMember = false;         // Boolean
+        let discountAmount = 0;            // Number
+        let finalPayableAmount = 0;        // Number
+        let extraValue = null;             // Null
+        let otherValue;                    // Undefined
+        let customer = { name: "", premium: false }; // Object
+        let items = ["Shopping Store"];    // Array
+
+        // Accept customer details
+        customerName = prompt("Enter customer name:");
+        purchaseAmount = Number(prompt("Enter purchase amount:"));
+
+        // Ask membership status
+        premiumMember = confirm("Are you a premium member?");
+
+        // Store details in object and array
+        customer.name = customerName;
+        customer.premium = premiumMember;
+        items.push(customerName);
+
+        // Comparison and logical operators
+        let minimumPurchase = purchaseAmount >= 2000;
+        let eligibleForDiscount = premiumMember && minimumPurchase;
+
+        // Conditional (ternary) operator and arithmetic operators
+        let discountRate = purchaseAmount >= 2000
+            ? (premiumMember ? 0.20 : 0.10)
+            : 0;
+
+        discountAmount = purchaseAmount * discountRate;
+        finalPayableAmount = purchaseAmount - discountAmount;
+
+        // Assignment operator
+        finalPayableAmount -= 0;
+
+        // Display final billing summary
+        alert(
+            "Shopping Store Billing Summary\n" +
+            "Customer Name: " + customerName + "\n" +
+            "Purchase Amount: ₹" + purchaseAmount.toFixed(2) + "\n" +
+            "Membership Status: " + (premiumMember ? "Premium" : "Regular") + "\n" +
+            "Discount Received: ₹" + discountAmount.toFixed(2) + "\n" +
+            "Final Payable Amount: ₹" + finalPayableAmount.toFixed(2)
+        );
+    </script>
+</body>
+</html>

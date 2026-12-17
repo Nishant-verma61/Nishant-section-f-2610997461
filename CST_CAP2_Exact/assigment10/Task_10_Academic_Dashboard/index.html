@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Academic Performance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header>
+      <h1>Student Academic Performance Dashboard</h1>
+      <p>Enter student details and marks to calculate academic performance.</p>
+    </header>
+    <form id="performanceForm">
+      <section class="form-section">
+        <h2>Student Details</h2>
+        <div class="flex-grid">
+          <div class="field"><label for="studentName">Student Name</label><input id="studentName" type="text" required placeholder="Enter student name"></div>
+          <div class="field"><label for="studentId">Student ID</label><input id="studentId" type="number" required min="1" placeholder="Enter student ID"></div>
+          <div class="field"><label for="course">Course</label><select id="course" required><option value="">Select course</option><option>BCA</option><option>B.Tech</option><option>B.Sc</option><option>MCA</option></select></div>
+        </div>
+        <fieldset><legend>Gender</legend>
+          <label class="inline"><input type="radio" name="gender" value="Male" required> Male</label>
+          <label class="inline"><input type="radio" name="gender" value="Female"> Female</label>
+          <label class="inline"><input type="radio" name="gender" value="Other"> Other</label>
+        </fieldset>
+        <fieldset><legend>Subjects</legend>
+          <label class="inline"><input type="checkbox" name="subject" value="Python" checked> Python</label>
+          <label class="inline"><input type="checkbox" name="subject" value="Mathematics"> Mathematics</label>
+          <label class="inline"><input type="checkbox" name="subject" value="AI"> Artificial Intelligence</label>
+        </fieldset>
+      </section>
+      <section class="form-section">
+        <h2>Marks (0–100)</h2>
+        <div class="flex-grid">
+          <div class="field"><label for="pythonMarks">Python Marks</label><input id="pythonMarks" type="number" min="0" max="100" required placeholder="0–100"></div>
+          <div class="field"><label for="mathMarks">Mathematics Marks</label><input id="mathMarks" type="number" min="0" max="100" required placeholder="0–100"></div>
+          <div class="field"><label for="aiMarks">AI Marks</label><input id="aiMarks" type="number" min="0" max="100" required placeholder="0–100"></div>
+        </div>
+      </section>
+      <div class="actions"><button type="submit">Calculate Performance</button><button type="reset" class="reset">Reset</button></div>
+    </form>
+    <section id="result" class="result" aria-live="polite"></section>
+  </main>
+  <script>
+    alert("Welcome to the Student Academic Performance Dashboard!");
+    const wantsCalculation = confirm("Would you like to calculate academic performance?");
+    if (!wantsCalculation) console.log("Calculation postponed by user.");
+
+    document.getElementById("performanceForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const studentName = document.getElementById("studentName").value.trim();
+      const studentId = document.getElementById("studentId").value;
+      const course = document.getElementById("course").value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value || "";
+      const marks = [
+        Number(document.getElementById("pythonMarks").value),
+        Number(document.getElementById("mathMarks").value),
+        Number(document.getElementById("aiMarks").value)
+      ];
+      const result = document.getElementById("result");
+      if (marks.some(mark => mark < 0 || mark > 100)) {
+        result.className = "result error";
+        result.textContent = "Error: Marks must be between 0 and 100 for every subject.";
+        return;
+      }
+      const total = marks.reduce((sum, mark) => sum + mark, 0);
+      const average = total / marks.length;
+      let grade;
+      if (average >= 90) grade = "A+";
+      else if (average >= 80) grade = "A";
+      else if (average >= 70) grade = "B";
+      else if (average >= 60) grade = "C";
+      else if (average >= 40) grade = "D";
+      else grade = "Fail";
+      const passedAll = marks.every(mark => mark >= 40);
+      const eligibility = passedAll ? "Eligible for next semester" : "Not eligible for next semester";
+      result.className = "result success";
+      result.innerHTML = `<h2>Academic Result</h2><p><b>Name:</b> ${studentName}</p><p><b>Student ID:</b> ${studentId}</p><p><b>Course:</b> ${course}</p><p><b>Gender:</b> ${gender}</p><p><b>Total Marks:</b> ${total} / 300</p><p><b>Average Marks:</b> ${average.toFixed(2)}</p><p><b>Grade:</b> ${grade}</p><p><b>Result:</b> ${passedAll ? "Pass" : "Fail"}</p><p><b>Semester Eligibility:</b> ${eligibility}</p>`;
+      console.log({studentName, studentId, course, gender, total, average, grade, passedAll});
+    });
+    document.getElementById("performanceForm").addEventListener("reset", () => {
+      document.getElementById("result").innerHTML = "";
+      document.getElementById("result").className = "result";
+    });
+  </script>
+</body>
+</html>

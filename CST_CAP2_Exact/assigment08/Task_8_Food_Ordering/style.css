@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff7ed; color: #3d2b1f; font-family: Arial, sans-serif; }
+.container { max-width: 1000px; margin: auto; padding: 24px; }
+header { text-align: center; background: #8b3a1c; color: white; padding: 22px; border-radius: 12px; }
+header h1 { margin: 0 0 8px; }
+.menu { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+.food-card { flex: 1 1 160px; padding: 18px; background: white; border: 1px solid #f0c9a8; border-radius: 10px; text-align: center; box-shadow: 0 3px 8px #8b3a1c12; }
+.food-card h3 { color: #a34820; }
+.panel { background: white; padding: 22px; border-radius: 12px; border: 1px solid #f0c9a8; }
+label { display: block; font-weight: bold; margin: 12px 0 6px; }
+input, select { width: 100%; max-width: 420px; padding: 11px; border: 1px solid #d8b69b; border-radius: 6px; }
+button { display: block; margin-top: 18px; padding: 12px 20px; background: #a34820; color: white; border: 0; border-radius: 7px; cursor: pointer; }
+button:hover { background: #7c2d12; }
+.bill { margin-top: 18px; padding: 15px; background: #fff1e4; border-radius: 8px; }

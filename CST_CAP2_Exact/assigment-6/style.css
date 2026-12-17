@@ -1,0 +1,80 @@
+
+/* Universal Selector */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Container */
+.container {
+    background-color: white;
+    width: 90%;
+    max-width: 600px;
+
+    padding: 35px;
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+    text-align: center;
+}
+
+/* Heading */
+h1 {
+    color: darkblue;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* Paragraph */
+p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Button */
+button {
+    background-color: darkblue;
+    color: white;
+
+    border: none;
+    padding: 12px 25px;
+    margin-top: 20px;
+
+    border-radius: 8px;
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+/* Hover Effect */
+button:hover {
+    background-color: orange;
+    color: black;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 600px) {
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+}

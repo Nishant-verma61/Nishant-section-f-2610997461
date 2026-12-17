@@ -1,59 +1,115 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Shopping Store Billing System</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h1>Shopping Store Billing System</h1>
+
+    <div class="container">
+
+        <h1>Shopping Store Billing System</h1>
+
+        <p>Welcome to our Shopping Store!</p>
+
+        <p>
+            Calculate your purchase bill and
+            get exciting membership discounts.
+        </p>
+
+        <button onclick="startBilling()">
+            Generate Bill
+        </button>
+
+    </div>
 
     <script>
-        // JavaScript data types
-        let customerName = "";             // String
-        let purchaseAmount = 0;            // Number
-        let premiumMember = false;         // Boolean
-        let discountAmount = 0;            // Number
-        let finalPayableAmount = 0;        // Number
-        let extraValue = null;             // Null
-        let otherValue;                    // Undefined
-        let customer = { name: "", premium: false }; // Object
-        let items = ["Shopping Store"];    // Array
+        function startBilling() {
 
-        // Accept customer details
-        customerName = prompt("Enter customer name:");
-        purchaseAmount = Number(prompt("Enter purchase amount:"));
+            let customerName = "";
+            let purchaseAmount = 0;
+            let premiumMember = false;
+            let discountAmount = 0;
+            let finalPayableAmount = 0;
 
-        // Ask membership status
-        premiumMember = confirm("Are you a premium member?");
+            let extraValue = null;
+            let otherValue;
 
-        // Store details in object and array
-        customer.name = customerName;
-        customer.premium = premiumMember;
-        items.push(customerName);
+            let customer = {
+                name: "",
+                premium: false
+            };
 
-        // Comparison and logical operators
-        let minimumPurchase = purchaseAmount >= 2000;
-        let eligibleForDiscount = premiumMember && minimumPurchase;
+            let items = ["Shopping Store"];
 
-        // Conditional (ternary) operator and arithmetic operators
-        let discountRate = purchaseAmount >= 2000
-            ? (premiumMember ? 0.20 : 0.10)
-            : 0;
+            // Accept customer details
+            customerName = prompt("Enter customer name:");
 
-        discountAmount = purchaseAmount * discountRate;
-        finalPayableAmount = purchaseAmount - discountAmount;
+            if (customerName === null || customerName.trim() === "") {
+                alert("Please enter a valid customer name.");
+                return;
+            }
 
-        // Assignment operator
-        finalPayableAmount -= 0;
+            purchaseAmount = Number(
+                prompt("Enter purchase amount:")
+            );
 
-        // Display final billing summary
-        alert(
-            "Shopping Store Billing Summary\n" +
-            "Customer Name: " + customerName + "\n" +
-            "Purchase Amount: ₹" + purchaseAmount.toFixed(2) + "\n" +
-            "Membership Status: " + (premiumMember ? "Premium" : "Regular") + "\n" +
-            "Discount Received: ₹" + discountAmount.toFixed(2) + "\n" +
-            "Final Payable Amount: ₹" + finalPayableAmount.toFixed(2)
-        );
+            if (!Number.isFinite(purchaseAmount) || purchaseAmount < 0) {
+                alert("Please enter a valid purchase amount.");
+                return;
+            }
+
+            // Membership status
+            premiumMember = confirm(
+                "Are you a premium member?"
+            );
+
+            // Object and Array
+            customer.name = customerName;
+            customer.premium = premiumMember;
+
+            items.push(customerName);
+
+            // Comparison and Logical Operators
+            let minimumPurchase = purchaseAmount >= 2000;
+
+            let eligibleForDiscount =
+                premiumMember && minimumPurchase;
+
+            // Ternary Operator
+            let discountRate = purchaseAmount >= 2000
+                ? (premiumMember ? 0.20 : 0.10)
+                : 0;
+
+            // Arithmetic Operators
+            discountAmount = purchaseAmount * discountRate;
+
+            // Assignment Operators
+            finalPayableAmount = purchaseAmount;
+            finalPayableAmount -= discountAmount;
+
+            // Alert Billing Summary
+            alert(
+                "SHOPPING STORE BILLING SUMMARY\n\n" +
+                "Customer Name: " + customerName + "\n" +
+                "Purchase Amount: ₹" +
+                purchaseAmount.toFixed(2) + "\n" +
+                "Membership Status: " +
+                (premiumMember ? "Premium" : "Regular") + "\n" +
+                "Discount Received: ₹" +
+                discountAmount.toFixed(2) + "\n" +
+                "Final Payable Amount: ₹" +
+                finalPayableAmount.toFixed(2)
+            );
+        }
     </script>
+
 </body>
 </html>

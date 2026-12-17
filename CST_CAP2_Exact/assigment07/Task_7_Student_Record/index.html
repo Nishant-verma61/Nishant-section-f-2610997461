@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Student Record Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>University Student Record Management System</h1>
+    <p class="subtitle">Student records, search, marks and attendance</p>
+    <section class="panel">
+      <h2>Find Student by ID</h2>
+      <label for="studentId">Student ID:</label>
+      <input type="number" id="studentId" min="1" value="3">
+      <button onclick="findStudent()">Find Student</button>
+      <div id="foundStudent" class="result">Search for a student record.</div>
+    </section>
+    <section class="panel">
+      <h2>Student Records</h2>
+      <div id="studentTable"></div>
+    </section>
+    <section class="panel">
+      <h2>Array Method Results (Console)</h2>
+      <p>Names, students with 60+ marks, each student's marks, total and average marks are displayed in the browser console.</p>
+    </section>
+  </main>
+  <script>
+    const students = [
+      { studentId: 1, name: "Aarav Sharma", marks: 85, attendance: 92 },
+      { studentId: 2, name: "Neha Gupta", marks: 72, attendance: 88 },
+      { studentId: 3, name: "Ritika Verma", marks: 91, attendance: 95 },
+      { studentId: 4, name: "Karan Singh", marks: 58, attendance: 76 },
+      { studentId: 5, name: "Simran Kaur", marks: 67, attendance: 84 }
+    ];
+
+    function findStudent() {
+      const id = Number(document.getElementById("studentId").value);
+      const student = students.find(s => s.studentId === id);
+      const output = document.getElementById("foundStudent");
+      if (student) {
+        output.innerHTML = `<strong>${student.name}</strong> | ID: ${student.studentId} | Marks: ${student.marks} | Attendance: ${student.attendance}%`;
+      } else {
+        output.textContent = "Student ID not found.";
+      }
+    }
+
+    const names = students.map(s => s.name);
+    const eligibleStudents = students.filter(s => s.marks >= 60);
+    students.forEach(s => console.log(`${s.name}: ${s.marks}`));
+    const totalMarks = students.reduce((sum, s) => sum + s.marks, 0);
+    const averageMarks = totalMarks / students.length;
+
+    console.log("Names:", names);
+    console.log("Students with 60 or more marks:", eligibleStudents);
+    console.log("Total marks:", totalMarks);
+    console.log("Average marks:", averageMarks);
+
+    document.getElementById("studentTable").innerHTML =
+      `<table><thead><tr><th>ID</th><th>Name</th><th>Marks</th><th>Attendance</th></tr></thead><tbody>` +
+      students.map(s => `<tr><td>${s.studentId}</td><td>${s.name}</td><td>${s.marks}</td><td>${s.attendance}%</td></tr>`).join("") +
+      `</tbody></table>`;
+  </script>
+</body>
+</html>

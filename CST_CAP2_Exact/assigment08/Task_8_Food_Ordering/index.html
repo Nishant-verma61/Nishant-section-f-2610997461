@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Food Ordering and Billing System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header><h1>Online Food Ordering</h1><p>Choose an item and generate your bill</p></header>
+    <section class="menu" id="menu"></section>
+    <section class="order panel">
+      <h2>Place Your Order</h2>
+      <label for="customerName">Customer Name</label>
+      <input id="customerName" type="text" placeholder="Enter your name">
+      <label for="itemId">Food Item ID</label>
+      <select id="itemId">
+        <option value="1">1 - Pizza (₹250)</option>
+        <option value="2">2 - Burger (₹150)</option>
+        <option value="3">3 - French Fries (₹100)</option>
+        <option value="4">4 - Sandwich (₹120)</option>
+        <option value="5">5 - Pasta (₹220)</option>
+      </select>
+      <label for="quantity">Quantity</label>
+      <input id="quantity" type="number" min="1" value="1">
+      <button onclick="placeOrder()">Calculate Bill</button>
+      <div id="bill" class="bill"></div>
+    </section>
+  </main>
+  <script>
+    const foodItems = [
+      { itemId: 1, itemName: "Pizza", price: 250, available: true },
+      { itemId: 2, itemName: "Burger", price: 150, available: true },
+      { itemId: 3, itemName: "French Fries", price: 100, available: true },
+      { itemId: 4, itemName: "Sandwich", price: 120, available: true },
+      { itemId: 5, itemName: "Pasta", price: 220, available: true }
+    ];
+
+    // Demonstrating Number, String, Boolean, Null, Undefined, Object and Array
+    let exampleNumber = 10;
+    let exampleString = "Food order";
+    let exampleBoolean = true;
+    let exampleNull = null;
+    let exampleUndefined;
+    let exampleObject = { restaurant: "Campus Cafe" };
+    let exampleArray = ["Pizza", "Burger"];
+
+    const registeredMember = confirm("Are you a registered restaurant member?");
+    const namesOfAvailableItems = foodItems.filter(item => item.available).map(item => item.itemName);
+    const itemsBelow200 = foodItems.filter(item => item.price < 200);
+    foodItems.forEach(item => { if (item.available) console.log(item.itemName, item.price); });
+    const menuValue = foodItems.reduce((sum, item) => sum + item.price, 0);
+    console.log("Available food names:", namesOfAvailableItems);
+    console.log("Food items below ₹200:", itemsBelow200);
+    console.log("Total value of menu:", menuValue);
+    console.log("Data types:", exampleNumber, exampleString, exampleBoolean, exampleNull, exampleUndefined, exampleObject, exampleArray);
+
+    document.getElementById("menu").innerHTML = foodItems.map(item =>
+      `<article class="food-card"><h3>${item.itemName}</h3><p>Item ID: ${item.itemId}</p><strong>₹${item.price}</strong><p>${item.available ? "Available" : "Unavailable"}</p></article>`
+    ).join("");
+
+    function placeOrder() {
+      const customerName = document.getElementById("customerName").value.trim();
+      const itemId = Number(document.getElementById("itemId").value);
+      const quantity = Number(document.getElementById("quantity").value);
+      if (!customerName || !Number.isInteger(quantity) || quantity < 1) {
+        document.getElementById("bill").textContent = "Please enter your name and a valid quantity (minimum 1).";
+        return;
+      }
+      const selectedItem = foodItems.find(item => item.itemId === itemId);
+      const totalAmount = selectedItem.price * quantity;
+      const eligible = registeredMember && totalAmount >= 500;
+      const discountRate = totalAmount >= 500 ? (registeredMember ? 0.15 : 0.05) : 0;
+      const discount = totalAmount * discountRate;
+      let finalAmount = totalAmount;
+      finalAmount -= discount;
+      const membership = registeredMember ? "Registered Member" : "Non-registered Customer";
+      alert(`Customer: ${customerName}\nItem: ${selectedItem.itemName}\nQuantity: ${quantity}\nTotal: ₹${totalAmount.toFixed(2)}\nDiscount: ₹${discount.toFixed(2)}\nFinal Payable: ₹${finalAmount.toFixed(2)}`);
+      document.getElementById("bill").innerHTML = `<h3>Order Summary</h3><p>Customer: ${customerName}</p><p>Item: ${selectedItem.itemName}</p><p>Quantity: ${quantity}</p><p>Membership: ${membership}</p><p>Total: ₹${totalAmount.toFixed(2)}</p><p>Discount: ₹${discount.toFixed(2)}</p><strong>Final Payable: ₹${finalAmount.toFixed(2)}</strong>`;
+      console.log("Membership and amount threshold:", registeredMember && totalAmount >= 500, "Eligible:", eligible);
+    }
+  </script>
+</body>
+</html>

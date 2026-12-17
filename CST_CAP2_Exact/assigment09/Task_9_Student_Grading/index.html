@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grading System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Student Grading System</h1>
+    <label for="studentName">Student Name</label>
+    <input type="text" id="studentName" placeholder="Enter student's name">
+    <label for="marks">Marks (out of 100)</label>
+    <input type="number" id="marks" min="0" max="100" placeholder="Enter marks">
+    <button onclick="calculateGrade()">Calculate Grade</button>
+    <div id="result" aria-live="polite"></div>
+    <h2>Expected Grading Criteria</h2>
+    <table>
+      <tr><th>Marks</th><th>Grade</th></tr>
+      <tr><td>90–100</td><td>A+</td></tr>
+      <tr><td>80–89</td><td>A</td></tr>
+      <tr><td>70–79</td><td>B</td></tr>
+      <tr><td>60–69</td><td>C</td></tr>
+      <tr><td>40–59</td><td>D</td></tr>
+      <tr><td>Below 40</td><td>Fail</td></tr>
+    </table>
+  </main>
+  <script>
+    function calculateGrade() {
+      const studentName = document.getElementById("studentName").value.trim();
+      const marks = Number(document.getElementById("marks").value);
+      const result = document.getElementById("result");
+      if (!studentName) {
+        result.className = "error";
+        result.textContent = "Please enter the student's name.";
+        return;
+      }
+      if (document.getElementById("marks").value === "" || marks < 0 || marks > 100) {
+        result.className = "error";
+        result.textContent = "Invalid marks! Enter marks between 0 and 100.";
+        return;
+      }
+      let grade;
+      if (marks >= 90) grade = "A+";
+      else if (marks >= 80) grade = "A";
+      else if (marks >= 70) grade = "B";
+      else if (marks >= 60) grade = "C";
+      else if (marks >= 40) grade = "D";
+      else grade = "Fail";
+      result.className = "success";
+      result.innerHTML = `<h3>Result</h3><p>Student Name: <strong>${studentName}</strong></p><p>Marks: <strong>${marks}</strong></p><p>Grade: <strong>${grade}</strong></p>`;
+    }
+  </script>
+</body>
+</html>
